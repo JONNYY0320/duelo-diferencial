@@ -1,99 +1,119 @@
-# Duelo Diferencial
+[README.md](https://github.com/user-attachments/files/36137354/README.md)
+# Differential Duel (Duelo Diferencial)
 
-Juego de pelea 2D en línea para practicar **Ecuaciones Diferenciales Ordinarias**. Dos jugadores reciben la misma EDO y la resuelven en 4 pasos; el primero que termina da el golpe.
+An online 2D fighting game designed to practice Ordinary Differential Equations (ODEs). Two players receive the exact same ODE and must solve it in 4 steps; the first one to finish lands a hit.
 
-Proyecto de la materia de Ecuaciones Diferenciales — Sistemas de Información, Universidad Central del Ecuador.
+*Project for the Differential Equations course — Information Systems, Central University of Ecuador (Universidad Central del Ecuador).*
 
-**Jugar:** https://duelo-diferencial.netlify.app
+- **Play online:** [https://duelo-diferencial.netlify.app](https://duelo-diferencial.netlify.app)
+- **Additional Resource / Demo:** [View on Google Drive](https://drive.google.com/file/d/1l_UOqyTPHt8uVtPFlgXgPNDIhCUVKJBq/view?usp=sharing)
 
-## Cómo se juega
+---
 
-- Los dos jugadores ven **la misma ecuación** con las opciones en distinto orden.
-- Cada paso tiene **un solo intento**. Un error leve bloquea 1,5 s y uno grave 2,5 s.
-- **El primero en terminar ataca.** El golpe depende de los errores:
-  - 0 errores → súper golpe (Combo Integral, Onda de Laplace, Tornado de Euler)
-  - 1 error → golpe fuerte
-  - 2 errores → golpe ligero
-  - 3 o más → el golpe falla
-- Si los dos terminan con **menos de 2 s de diferencia** → **¡EMPATE!** y nadie recibe daño.
-- **Modo con profesor:** el profesor entra con el código de la sala, sube una foto de una EDO (o la escribe) y la IA (Gemini) arma los 4 pasos. En este modo solo salen las ecuaciones del profesor.
-- **Práctica vs CPU:** para jugar solo.
+## How to Play
 
-## Estructura
+- Both players are presented with the same equation, with answer choices shuffled in a different order.
+- Each step allows only **one attempt**. A minor mistake locks controls for **1.5 s**, while a major mistake locks them for **2.5 s**.
+- The first player to finish attacks. Attack strength depends on the number of mistakes made:
+  - **0 mistakes** $\rightarrow$ Super Hit (*Integral Combo*, *Laplace Wave*, *Euler Tornado*)
+  - **1 mistake** $\rightarrow$ Heavy Hit
+  - **2 mistakes** $\rightarrow$ Light Hit
+  - **3 or more mistakes** $\rightarrow$ The attack misses
+- **Draw Condition:** If both players finish within **2 seconds** of each other $\rightarrow$ **DRAW!** Nobody takes damage.
+- **Teacher Mode:** The teacher joins using the room code, uploads a photo of an ODE (or types it in), and AI (Gemini) automatically generates the 4 solving steps. In this mode, only the teacher's custom equations will appear.
+- **Practice vs. CPU:** Solo mode for training against the computer.
 
-```
-index.html          ← juego compilado (es lo que se publica). NO editar a mano.
-build.py            ← une los archivos de src/ en index.html
+---
+
+## Project Structure
+
+```text
+index.html          ← Compiled game (deployed file). DO NOT edit manually.
+build.py            ← Bundles all files from src/ into index.html
 src/
-  head.html         ← HTML y CSS (HUD, menús, panel de la EDO, panel del profesor)
-  config.js         ← configuración de Supabase y modelos de Gemini (sin claves secretas)
-  shim-web.js       ← conexión: salas en línea (Supabase Realtime) y lectura de fotos (Gemini)
-  gen.js            ← generador de ecuaciones aleatorias (separables, lineales, Bernoulli, exactas, PVI)
-  verify.js         ← verificación numérica de soluciones (diferencias finitas + parser de expresiones)
-  main.js           ← motor del juego: luchadores, animaciones, escenario, red, lógica del anfitrión
-  prof.js           ← panel del profesor (foto → ejercicio con IA)
-  config.local.example.js ← plantilla para tu clave de Gemini
+  head.html         ← HTML and CSS (HUD, menus, ODE panel, teacher panel)
+  config.js         ← Supabase configuration and Gemini models (no secret keys)
+  shim-web.js       ← Networking: online rooms (Supabase Realtime) and image reading (Gemini)
+  gen.js            ← Random equation generator (separable, linear, Bernoulli, exact, IVP)
+  verify.js         ← Numerical solution verification (finite differences + expression parser)
+  main.js           ← Game engine: fighters, animations, stage, networking, host logic
+  prof.js           ← Teacher panel (image → AI-generated exercise)
+  config.local.example.js ← Template for your local Gemini API key
 ```
 
-## Trabajar en el proyecto
+---
 
-1. Clona el repositorio:
+## Contributing & Local Development
+
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/JONNYY0320/duelo-diferencial.git
    cd duelo-diferencial
    ```
-2. Crea una rama para tu cambio:
+
+2. **Create a new branch for your changes:**
    ```bash
-   git checkout -b mi-cambio
+   git checkout -b my-feature
    ```
-3. Edita los archivos de `src/` (no `index.html`).
-4. Compila y prueba:
+
+3. **Edit the files inside `src/`** (never edit `index.html` directly).
+
+4. **Build and test locally:**
    ```bash
    python build.py
    python -m http.server 8000
    ```
-   Abre http://localhost:8000 en el navegador. Para probar el modo en línea abre dos pestañas: en una **Crear sala** y en la otra **Unirse** con el código.
-5. Sube tu rama y abre un Pull Request en GitHub:
+
+5. Open `http://localhost:8000` in your browser. To test online multiplayer locally, open two browser tabs: click **Create Room** in one, and **Join Room** with the generated code in the other.
+
+6. **Push your branch and open a Pull Request on GitHub:**
    ```bash
    git add .
-   git commit -m "Describe tu cambio"
-   git push -u origin mi-cambio
+   git commit -m "Describe your changes"
+   git push -u origin my-feature
    ```
 
-Recuerda ejecutar `python build.py` antes de cada commit para que `index.html` quede actualizado.
+> **Note:** Remember to run `python build.py` before every commit so `index.html` stays up to date.
 
-## Clave de Gemini (lectura de fotos del profesor)
+---
 
-La clave de Gemini **no se sube al repositorio**. Para activar la lectura de fotos en tu copia local:
+## Gemini API Key (Teacher Photo Reader)
 
-1. Crea una clave gratis en [Google AI Studio](https://aistudio.google.com/apikey).
-2. Copia `src/config.local.example.js` como `src/config.local.js` y pega tu clave.
-3. Ejecuta `python build.py`.
+The Gemini API key is not included in the repository. To enable image-to-equation reading in your local setup:
 
-`src/config.local.js` está en `.gitignore`, así que nunca se sube a GitHub. Sin esa clave el juego funciona igual (en línea, práctica y ejercicios aleatorios); solo se desactiva la lectura de fotos.
+1. Generate a free API key in [Google AI Studio](https://aistudio.google.com/).
+2. Copy `src/config.local.example.js` to `src/config.local.js` and paste your API key.
+3. Run `python build.py`.
 
-## Publicar en Netlify
+`src/config.local.js` is listed in `.gitignore`, so it will never be pushed to GitHub. Without this key, the rest of the game works normally (online mode, CPU practice, and random equations); only the photo-reading feature is disabled.
 
-1. Asegúrate de tener `src/config.local.js` con la clave y ejecuta `python build.py`.
-2. Arrastra el `index.html` resultante en el proyecto **duelo-diferencial** de Netlify (opción *Drop new files*) y pulsa **Publish**.
+---
 
-No subas a GitHub un `index.html` compilado con la clave: el `index.html` del repositorio se compila sin ella.
+## Deploying to Netlify
 
-## Servicios externos (planes gratuitos)
+1. Make sure `src/config.local.js` contains your valid API key and run `python build.py`.
+2. Drag and drop the resulting `index.html` into the `duelo-diferencial` project on Netlify (**Drop new files**) and click **Publish**.
 
-| Servicio | Para qué | Dónde se configura |
-|---|---|---|
-| Supabase Realtime | Salas en línea (presencia en tiempo real) | `src/config.js` → `supaUrl`, `supaKey` |
-| Google Gemini | Leer la foto de la ecuación del profesor | `src/config.local.js` → `geminiKey` (modelos en `src/config.js`) |
+> **Security Warning:** Never push an `index.html` compiled with your API key to GitHub. The repository's `index.html` must always be built without local keys.
 
-Gemini gratis permite unas 20 solicitudes al día con Flash y unas 500 con Flash Lite. El juego cambia de modelo solo cuando uno se agota.
+---
 
-> La clave publicable de Supabase es pública por diseño. Las salas usan solo la función de presencia en tiempo real, sin base de datos.
+## External Services (Free Tiers)
 
-## Algoritmos usados
+| Service | Purpose | Configuration Location |
+| :--- | :--- | :--- |
+| **Supabase Realtime** | Online rooms (real-time presence) | `src/config.js` $\rightarrow$ `supaUrl`, `supaKey` |
+| **Google Gemini** | Reading photos of the teacher's equations | `src/config.local.js` $\rightarrow$ `geminiKey` (models in `src/config.js`) |
 
-- **Fisher–Yates:** baraja las opciones de cada paso.
-- **Diferencias finitas:** verifican que la solución propuesta cumpla la EDO (y′ ≈ f(x, y)).
-- **Parser recursivo descendente:** evalúa expresiones como `x^2*exp(-3*x)`.
-- **Interpolación con easing:** anima las poses de los luchadores.
-- **Autoridad del anfitrión:** el anfitrión decide golpes y empates comparando los tiempos que mide cada jugador.
+- Gemini's free tier allows roughly 20 requests/day with Flash and ~500 with Flash Lite. The game automatically switches models when a quota is exhausted.
+- Supabase's publishable key is public by design. Online rooms strictly use the real-time presence feature without a database.
+
+---
+
+## Algorithms Used
+
+- **Fisher–Yates Shuffle:** Randomizes the order of answer options for each step.
+- **Finite Differences:** Numerically verifies that the proposed solution satisfies the ODE ($y' \approx f(x, y)$).
+- **Recursive Descent Parser:** Evaluates mathematical expressions such as $x^2 \cdot e^{-3x}$.
+- **Easing Interpolation:** Smoothly animates fighter poses and movements.
+- **Host Authority:** The room host resolves hits and draws by comparing the completion timestamps measured by each player.
